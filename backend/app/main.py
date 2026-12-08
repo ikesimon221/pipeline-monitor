@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from app.database import Base, engine
 from app.models import segment, reading  # importing them registers the tables with Base
-from app.routes import segments, status, readings
+from app.routes import segments, status, readings, alerts
 
 app = FastAPI(title="Pipeline Monitor API")
 
@@ -11,6 +11,7 @@ Base.metadata.create_all(bind=engine)
 app.include_router(segments.router)
 app.include_router(status.router)
 app.include_router(readings.router)
+app.include_router(alerts.router)
 
 @app.get("/")
 def root():
